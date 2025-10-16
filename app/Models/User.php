@@ -21,7 +21,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'point',
     ];
+    public function histories()
+    {
+        return $this->hasMany(History::class, 'user_id');
+    }
+
 
     /**
      * The attributes that should be hidden for serialization.

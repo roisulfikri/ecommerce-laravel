@@ -1,0 +1,82 @@
+@extends('layouts.admin.main')
+
+@section('title', 'Admin Product')
+
+@section('content')
+<div class="main-content">
+    <section class="section">
+
+        {{-- Header Section --}}
+        <div class="section-header">
+            <h1>Produk</h1>
+            <div class="section-header-breadcrumb">
+                <div class="breadcrumb-item active">
+                    <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+                </div>
+                <div class="breadcrumb-item">Produk</div>
+            </div>
+        </div>
+
+        {{-- Tombol Tambah Produk --}}
+        <a href="{{ route('admin.product.create') }}" class="btn btn-icon icon-left btn-primary mb-3">
+            <i class="fas fa-plus"></i> Tambah Produk
+        </a>
+
+        {{-- Tabel Produk --}}
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-md">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nama Produk</th>
+                                <th>Harga Produk</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @php $no = 1; @endphp
+
+                            @forelse ($products as $item)
+                                <tr>
+                                    <td>{{ $no++ }}</td>
+                                    <td>{{ $item->name }}</td>
+                                    <td>{{ $item->price }} Points</td>
+                                    <td>
+                                        <a href="{{ route('admin.product.show', $item->id) }}" class="badge badge-info">
+                                            Detail
+                                        </a>
+                                        <a href="{{ route('admin.product.edit', $item->id) }}" class="badge badge-warning">
+                                            Edit
+                                        </a>
+                                        <a href="#" 
+                                           class="badge badge-danger" 
+                                           onclick="event.preventDefault(); if(confirm('Yakin ingin menghapus produk ini?')) document.getElementById('delete-form-{{ $item->id }}').submit();">
+                                            Hapus
+                                        </a>
+
+                                        {{-- Form Hapus --}}
+                                        <form id="delete-form-{{ $item->id }}" 
+                                              action="{{ route('admin.product.destroy', $item->id) }}" 
+                                              method="POST" 
+                                              style="display: none;">
+                                            @csrf
+                                            @method('DELETE')
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center">Data Produk Kosong</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</div>
+@endsection
